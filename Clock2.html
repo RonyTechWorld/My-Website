@@ -76,7 +76,7 @@
         animation: ra 60s steps(60) infinite;
     }
 
-    .minit {
+    .minute {
         height: 173px;
         width: 3px;
         background: rgb(162, 0, 255);
@@ -118,6 +118,88 @@
         }
     }
 
+
+
+    @media(max-width:500px) {
+        .pd {
+            height: 250px;
+            width: 250px
+        }
+
+        .pd1 {
+            font-size: 20px;
+            position: absolute;
+            left: 45%;
+            right: 55%;
+            top: 1px;
+        }
+
+        .pd3 {
+            font-size: 20px;
+            position: absolute;
+            left: 48%;
+            right: 52%;
+            bottom: 1px;
+        }
+
+        .pd2 {
+            font-size: 20px;
+            position: absolute;
+            right: 10px;
+        }
+
+        .pd4 {
+            font-size: 20px;
+            position: absolute;
+            left: 10px;
+        }
+
+
+
+
+
+
+        .second {
+            height: 100px;
+            width: 1px;
+            position: absolute;
+            top: 25.1px;
+            z-index: 3;
+            border-radius: 8px;
+            animation: ra 60s steps(60) infinite;
+        }
+
+        .minute {
+            height: 86.5px;
+            width: 1.5px;
+            position: absolute;
+            top: 38.6px;
+            z-index: 2;
+            border-radius: 7px;
+            animation: ra 3600s linear infinite;
+        }
+
+        .hour {
+            height: 65px;
+            width: 2px;
+            position: absolute;
+            top: 60.1px;
+            z-index: 1;
+            border-radius: 7px;
+            animation: ra 43200s linear infinite;
+        }
+
+        .center-dot {
+            height: 5px;
+            width: 5px;
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+    }
+
+
+    
 </style>
 
 <body>
