@@ -1,11 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   const targets = document.querySelectorAll(
-    ".reveal, .reveal-left, .reveal-right, .reveal-bottom"
+    ".reveal, .reveal-left, .reveal-right, .reveal-bottom, .reveal-wipe-left"
   );
 
   if (!targets.length) return;
 
-  
   if (!("IntersectionObserver" in window)) {
     targets.forEach((el) => el.classList.add("active"));
     return;
@@ -22,12 +21,11 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       threshold: 0.05,
-      rootMargin: "0px 0px -40px 0px"
+      rootMargin: "0px 0px -40px 0px",
     }
   );
 
   targets.forEach((el) => revealObserver.observe(el));
-
 
   const checkPassedElements = () => {
     targets.forEach((el) => {
