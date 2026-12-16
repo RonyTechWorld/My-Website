@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+</head>
+<style>
+    body {
+        background-image: url(Login.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow-y: hidden;
+        font-family: arial;
+        transition: .5s;
+    }
+
+    .login-box {
+        width: 400px;
+        height: 480px;
+        backdrop-filter: blur(4px);
+        border: 1px solid black;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.142);
+        transition: .5s;
+    }
+
+    .login-box h2 {
+        color: #082F36;
+        font-size: 40px;
+        text-align: center;
+    }
+
+    .login-box form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .login-box form div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .login-box form div label {
+        font-size: 25px;
+        color: #171D2B;
+    }
+
+    .login-box form div input {
+        padding: 5px;
+        font-size: 20px;
+        background-color: #082f3661;
+        border: 1px solid black;
+        border-radius: 7px;
+        color: #171D2B;
+    }
+
+    .login-box form div input::placeholder {
+        color: #fff
+    }
+
+    .login-box form div a {
+        text-align: end;
+        font-size: 20px;
+        color: #171D2B;
+        text-decoration: none;
+    }
+
+    .login-box form div button {
+        border: 1px solid black;
+        background-color: #171D2B;
+        border-radius: 8px;
+        padding: 10px 100px;
+        box-sizing: border-box;
+        font-size: 25px;
+        color: aliceblue;
+    }
+
+    .login-box form div button:hover {
+        box-shadow: 0px 0px 15px #171D2B;
+    }
+
+    .AW {
+        text-align: center;
+    }
+
+    .optn {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .optn::before,
+    .optn::after {
+        content: "";
+        background: gray;
+        height: 1px;
+        flex: 1;
+    }
+
+    .other-option {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 80px;
+    }
+
+    .AW a {
+        text-decoration: none;
+        font-weight: bold;
+        color: #171D2B;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    @media(max-width:1064px) {
+        body {
+            background-image: url(LoginR.jpg);
+        }
+
+        .login-box {
+            width: 350px;
+        }
+    }
+</style>
+
+<body>
+    <div class="login-box">
+        <h2>Login</h2>
+        <form action="#" method="post">
+
+            <div><label>Email</label><input type="email" placeholder="Email"></div>
+            <div>
+
+                <label>Password</label><input type="password" placeholder="Password">
+                <a href="#" class="FP">Forget password</a>
+            </div>
+            <div><button type="submit">Login</button></div>
+        </form>
+
+        <span class="optn">Or</span>
+
+
+        <div class="other-option">
+            <a href="#"><img src="40px-Google__G__logo.svg.png" width="40"></a>
+            <a href="#"><img src="250px-2023_Facebook_icon.svg.png" width="40"></a>
+            <a href="#"><img src="250px-Apple_logo_black.svg.png" width="37"></a>
+        </div>
+
+
+
+
+        <div class="AW">
+            <span>Don't have an account? <a href="#">Sing Up</a></span>
+        </div>
+    </div>
+</body>
+
+</html>
