@@ -1,27 +1,46 @@
-const themeLink = document.getElementById("theme-css");
-const toggleBtn = document.getElementById("themeToggle");
+document.addEventListener("DOMContentLoaded", () => {
+  const targets = document.querySelectorAll(
+    ".reveal, .reveal-left, .reveal-right, .reveal-bottom"
+  );
 
-function applyTheme(theme) {
-  if (theme === "day") {
-    themeLink.setAttribute("href", "portfolio.css");
-    if (toggleBtn) toggleBtn.textContent = "☀️"; // Day মোডে থাকলে Night-এ যাওয়ার ইঙ্গিত
-    localStorage.setItem("selectedTheme", "day");
-  } else {
-    themeLink.setAttribute("href", "style.css");
-    if (toggleBtn) toggleBtn.textContent = "🌙"; // Night মোডে থাকলে Day-তে যাওয়ার ইঙ্গিত
-    localStorage.setItem("selectedTheme", "night");
+  if (!targets.length) return;
+
+  
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("active"));
+    return;
   }
-}
 
-// পেজ লোড বা রিলোড হলে সেভ করা থিম চালু করা (ডিফল্ট "night")
-const savedTheme = localStorage.getItem("selectedTheme") || "night";
-applyTheme(savedTheme);
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.05,
+      rootMargin: "0px 0px -40px 0px"
+    }
+  );
 
-// বাটনে ক্লিক করলে Day <-> Night সুইচ ও সেভ করা
-if (toggleBtn) {
-  toggleBtn.addEventListener("click", () => {
-    const currentTheme = localStorage.getItem("selectedTheme") || "night";
-    const nextTheme = currentTheme === "night" ? "day" : "night";
-    applyTheme(nextTheme);
-  });
-}
+  targets.forEach((el) => revealObserver.observe(el));
+
+
+  const checkPassedElements = () => {
+    targets.forEach((el) => {
+      if (el.classList.contains("active")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add("active");
+        revealObserver.unobserve(el);
+      }
+    });
+  };
+
+  window.addEventListener("scroll", checkPassedElements, { passive: true });
+  window.addEventListener("resize", checkPassedElements, { passive: true });
+  checkPassedElements();
+});
